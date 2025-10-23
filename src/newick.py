@@ -198,14 +198,14 @@ class Node(object):
         search.
         :return: Generator of the visited Nodes.
         """
-        if mode == 'postorder':
-            for n in self._postorder():
-                yield n
-        else:  # default to a breadth-first search
+        if mode == 'postorder':  # default to a breadth-first search
             yield self
             for node in self.descendants:
                 for n in node.walk():
                     yield n
+        else:
+            for n in self._postorder():
+                yield n
 
     def visit(self, visitor, predicate=None, **kw):
         """
