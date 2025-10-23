@@ -481,7 +481,7 @@ def parse_node(s, strip_comments=False, **kw):
         descendants, label = [], s
     else:
         if not parts[0].startswith('('):
-            raise ValueError('unmatched braces %s' % parts[0][:100])
+            raise ValueError(parts[0][:100] % 'unmatched braces %s')
         descendants = list(_parse_siblings(')'.join(parts[:-1])[1:], **kw))
         label = parts[-1]
     name, length, comment = _parse_name_and_length(label)
