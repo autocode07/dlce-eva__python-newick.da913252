@@ -83,19 +83,6 @@ class Node(object):
         node.ancestor = self
         self.descendants.append(node)
 
-    @property
-    def newick(self):
-        """The representation of the Node in Newick format."""
-        label = self.name or ''
-        if self.comment:
-            label += '[{}]'.format(self.comment)
-        if self._length:
-            label += ':' + self._length
-        descendants = ','.join([n.newick for n in self.descendants])
-        if descendants:
-            descendants = '(' + descendants + ')'
-        return descendants + label
-
     def _ascii_art(self, char1='\u2500', show_internal=True, maxlen=None):
         if maxlen is None:
             maxlen = max(
@@ -247,16 +234,6 @@ class Node(object):
         """
         return [n for n in self.walk() if n.is_leaf]
 
-    def get_node(self, label):
-        """
-        Gets the specified node by name.
-
-        :return: Node or None if name does not exist in tree
-        """
-        for n in self.walk():
-            if n.name == label:
-                return n
-
     def get_leaf_names(self):
         """
         Get the names of all the leaf nodes of the subtree descending from
@@ -341,12 +318,6 @@ class Node(object):
         Set the name of all nodes in the subtree to None.
         """
         self.visit(lambda n: setattr(n, 'name', None))
-
-    def remove_internal_names(self):
-        """
-        Set the name of all non-leaf nodes in the subtree to None.
-        """
-        self.visit(lambda n: setattr(n, 'name', None), lambda n: not n.is_leaf)
 
     def remove_leaf_names(self):
         """
