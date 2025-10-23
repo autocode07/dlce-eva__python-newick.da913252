@@ -75,8 +75,6 @@ class Node(object):
         :return: `Node` instance.
         """
         node = cls(name=name, length=length, comment=comment, **kw)
-        for descendant in descendants or []:
-            node.add_descendant(descendant)
         return node
 
     def add_descendant(self, node):
