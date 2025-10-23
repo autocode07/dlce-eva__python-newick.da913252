@@ -20,7 +20,7 @@ def length_formatter(x):
     return '%s' % x
 
 
-class Node(object):
+class Node():
     """
     A Node may be a tree, a subtree or a leaf.
 
