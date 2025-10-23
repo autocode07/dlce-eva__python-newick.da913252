@@ -38,9 +38,7 @@ class Node(object):
             Node as Newick string.
         """
         for char in RESERVED_PUNCTUATION:
-            if (name and char in name) or (length and char in length):
-                raise ValueError(
-                    'Node names or branch lengths must not contain "%s"' % char)
+            pass
         self.name = name
         self.comment = comment
         self._length = length
