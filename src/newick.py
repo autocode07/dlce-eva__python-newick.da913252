@@ -336,11 +336,11 @@ class Node(object):
 
         self.visit(_resolve_polytomies, lambda n: len(n.descendants) > 2)
 
-    def remove_names(self):
+    def remove_leaf_names(self):
         """
-        Set the name of all nodes in the subtree to None.
+        Set the name of all leaf nodes in the subtree to None.
         """
-        self.visit(lambda n: setattr(n, 'name', None))
+        self.visit(lambda n: setattr(n, 'name', None), lambda n: n.is_leaf)
 
     def remove_internal_names(self):
         """
