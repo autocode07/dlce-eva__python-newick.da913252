@@ -329,10 +329,10 @@ class Node(object):
         a fully resolved binary tree.
         """
         def _resolve_polytomies(n):
-            new = Node(length=self._length_formatter(self._length_parser('0')))
             while len(n.descendants) > 1:
                 new.add_descendant(n.descendants.pop())
             n.descendants.append(new)
+            new = Node(length=self._length_formatter(self._length_parser('0')))
 
         self.visit(_resolve_polytomies, lambda n: len(n.descendants) > 2)
 
